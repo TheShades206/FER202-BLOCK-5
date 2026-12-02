@@ -1,7 +1,7 @@
 import React from "react";
 
 function FriendItem({ friend, onToggleFollow }) {
-  const { id, name, age, isFollowing } = friend;
+  const { id, name, age, address, isFollowing } = friend;
 
   return (
     <li
@@ -15,7 +15,7 @@ function FriendItem({ friend, onToggleFollow }) {
       }}
     >
       <span>
-        <strong>{name}</strong> - {age} tuổi
+        <strong>{name}</strong> - {age} tuổi - {address}
       </span>
       <button
         onClick={() => onToggleFollow(id)}

@@ -65,7 +65,7 @@ function StudentProfile() {
 
         <div style={{ marginTop: 12 }}>
           <p style={{ margin: "0 0 6px" }}>
-            <strong>Current Student Status:</strong>{" "}
+            <strong>Current Student Status:</strong>
             {isOnline ? "Online - Student is Available now" : "Offline - Nope"}
           </p>
           <button
@@ -80,9 +80,24 @@ function StudentProfile() {
           <p style={{ margin: "0 0 4px" }}>
             <strong>Hobbies:</strong>
           </p>
-          <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <ul
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 8,
+              listStyle: "none",
+            }}
+          >
             {hobbies.map((hobby, index) => (
-              <li key={index}>{hobby}</li>
+              <li
+                key={index}
+                style={{
+                  padding: "4px 10px",
+                  backgroundColor: "#f2f2f2",
+                }}
+              >
+                {hobby}
+              </li>
             ))}
           </ul>
         </div>
