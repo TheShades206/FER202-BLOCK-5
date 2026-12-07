@@ -17,10 +17,7 @@ function FriendItem({ friend, onToggleFollow }) {
       <span>
         <strong>{name}</strong> - {age} tuổi - {address}
       </span>
-      <button
-        onClick={() => onToggleFollow(id)}
-        style={{ minWidth: 84, padding: "4px 10px", cursor: "pointer" }}
-      >
+      <button onClick={() => onToggleFollow(id)}>
         {isFollowing ? "Unfollow" : "Follow"}
       </button>
     </li>

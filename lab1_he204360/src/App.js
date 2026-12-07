@@ -8,7 +8,7 @@ function App() {
     <div className="App">
       <div
         style={{
-          maxWidth: 600,
+          maxWidth: 700,
           margin: '32px auto',
           padding: 24,
           border: '1px solid #ddd',

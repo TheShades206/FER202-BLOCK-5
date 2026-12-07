@@ -33,7 +33,7 @@ function StudentProfile() {
         <span
           style={{
             position: "absolute",
-            right: 4,
+            left: 4,
             bottom: 4,
             padding: "2px 6px",
             borderRadius: 12,
@@ -54,6 +54,10 @@ function StudentProfile() {
         </p>
 
         <p style={{ margin: "4px 0" }}>
+          <strong>Information:</strong> {fullName.trim()} ({studentId}) -{" "}
+          {className}, {subject}
+        </p>
+        <p style={{ margin: "4px 0" }}>
           <strong>Student ID:</strong> {studentId}
         </p>
         <p style={{ margin: "4px 0" }}>
@@ -63,18 +67,7 @@ function StudentProfile() {
           <strong>Subject:</strong> {subject}
         </p>
 
-        <div style={{ marginTop: 12 }}>
-          <p style={{ margin: "0 0 6px" }}>
-            <strong>Current Student Status:</strong>
-            {isOnline ? "Online - Student is Available now" : "Offline - Nope"}
-          </p>
-          <button
-            onClick={() => setIsOnline(!isOnline)}
-            style={{ padding: "4px 10px", cursor: "pointer" }}
-          >
-            {isOnline ? "Switch to Offline" : "Switch to Online"}
-          </button>
-        </div>
+        
 
         <div style={{ marginTop: 12 }}>
           <p style={{ margin: "0 0 4px" }}>
@@ -100,6 +93,19 @@ function StudentProfile() {
               </li>
             ))}
           </ul>
+        </div>
+        <div style={{ marginTop: 12 }}>
+          <p style={{ margin: "0 0 6px" }}>
+            <strong>Current Student Status:</strong>
+            
+          </p>
+          <p><strong>{isOnline ? "Online - Student is Available now" : "Offline - Nope"}</strong></p>
+          <button
+            onClick={() => setIsOnline(!isOnline)}
+            style={{ padding: "4px 10px", cursor: "pointer" }}
+          >
+            {isOnline ? "Switch to Offline" : "Switch to Online"}
+          </button>
         </div>
       </div>
     </div>

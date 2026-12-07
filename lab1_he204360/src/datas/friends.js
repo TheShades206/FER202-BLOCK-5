@@ -4,7 +4,7 @@ const friends = [
     name: "Nguyen Minh Anh",
     age: 20,
     address: "Ha Noi",
-    isFollowing: false,
+    isFollowing: true,
   },
   {
     id: 2,
@@ -18,7 +18,7 @@ const friends = [
     name: "Le Thu Ha",
     age: 19,
     address: "Da Nang",
-    isFollowing: false,
+    isFollowing: true,
   },
   {
     id: 4,
@@ -32,7 +32,7 @@ const friends = [
     name: "Hoang Ngoc Mai",
     age: 20,
     address: "Can Tho",
-    isFollowing: false,
+    isFollowing: true,
   },
 ];
 
