@@ -20,7 +20,7 @@ function MovieCard({ movie, onBuy }) {
           Price: {price} VND
         </Card.Text>
         <Card.Text className="">
-          Available Tickets: {isOutOfStock ? "Out of Stock" : availableTickets}
+          Available Tickets: {isOutOfStock ? "Out of Stock" : <strong>{availableTickets}</strong>}
         </Card.Text>
         <Card.Text className="">
           Status: {status}

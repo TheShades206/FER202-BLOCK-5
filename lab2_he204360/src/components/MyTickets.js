@@ -1,4 +1,5 @@
 import { Container, Table } from "react-bootstrap";
+import { FaTicketAlt } from "react-icons/fa";
 
 function MyTickets({ tickets = [] }) {
   const grandTotal = tickets.reduce(
@@ -9,7 +10,7 @@ function MyTickets({ tickets = [] }) {
   return (
     <Container id="my-tickets" className="my-4">
         
-      <h2 className="mb-3">My Tickets</h2>
+      <h2 className="mb-3"><FaTicketAlt/>My Tickets</h2>
       {tickets.length === 0 ? (
         <p className="text-muted">No tickets purchased yet.</p>
       ) : (
