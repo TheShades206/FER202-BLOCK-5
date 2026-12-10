@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Card, Col, Container, Row } from 'react-bootstrap';
+import { Button, Col, Container, Row, Table } from 'react-bootstrap';
 import { Link, useParams } from 'react-router-dom';
 import Navbars from '../components/Navbars';
 import students from '../data/student';
@@ -12,54 +12,61 @@ function StudentDetail() {
     <div>
       <Navbars />
       <Container className="py-5">
-        <div className="mx-auto" style={{ maxWidth: '680px' }}>
-          <Button
-            as={Link}
-            to="/students"
-            variant="outline-secondary"
-            size="sm"
-            className="mb-3"
-          >
-            Back to Students
-          </Button>
+        <Button
+          as={Link}
+          to="/students"
+          variant="outline-secondary"
+          size="sm"
+          className="mb-4"
+        >
+          Back to Students
+        </Button>
 
-          {!student ? (
-            <Card>
-              <Card.Body className="text-center">
-                <h3>Student not found</h3>
-              </Card.Body>
-            </Card>
-          ) : (
-            <Card className="overflow-hidden">
-              <Row className="g-0">
-                <Col md={5}>
-                  {student.image ? (
-                    <img
-                      src={student.image}
-                      alt={student.name}
-                      className="w-100 h-100"
-                      style={{ objectFit: 'cover', minHeight: '240px' }}
-                    />
-                  ) : (
-                    <div
-                      className="bg-body-secondary h-100"
-                      style={{ minHeight: '240px' }}
-                    />
-                  )}
-                </Col>
+        {!student ? (
+          <h3>Student not found</h3>
+        ) : (
+          <Row className="g-4 align-items-start">
+            <Col md={4}>
+              {student.image ? (
+                <img
+                  src={student.image}
+                  alt={student.name}
+                  className="w-100"
+                  style={{ height: '260px', objectFit: 'cover' }}
+                />
+              ) : (
+                <div
+                  className="bg-body-secondary"
+                  style={{ height: '260px' }}
+                />
+              )}
+            </Col>
 
-                <Col md={7}>
-                  <Card.Body>
-                    <Card.Title className="mb-3">{student.name}</Card.Title>
-                    <div className="mb-2">ID: {student.id}</div>
-                    <div className="mb-2">Major: {student.major}</div>
-                    <div>GPA: {student.gpa}</div>
-                  </Card.Body>
-                </Col>
-              </Row>
-            </Card>
-          )}
-        </div>
+            <Col md={8}>
+              <h4 className="mb-3">Student Information</h4>
+              <Table bordered>
+                <tbody>
+                  <tr>
+                    <th>Name</th>
+                    <td>{student.name}</td>
+                  </tr>
+                  <tr>
+                    <th>ID</th>
+                    <td>{student.id}</td>
+                  </tr>
+                  <tr>
+                    <th>Major</th>
+                    <td>{student.major}</td>
+                  </tr>
+                  <tr>
+                    <th>GPA</th>
+                    <td>{student.gpa}</td>
+                  </tr>
+                </tbody>
+              </Table>
+            </Col>
+          </Row>
+        )}
       </Container>
     </div>
   );
